@@ -1060,7 +1060,7 @@ func (h *HugoSites) processPartialFileEvents(ctx context.Context, l logg.LevelLo
 				logger.Println("Template added", pathInfo.Path())
 				// A new template may require a more coarse grained build.
 				base := pathInfo.Base()
-				if strings.Contains(base, "_markup") {
+				if strings.Contains(base, "_markup") || strings.Contains(base, "_build") {
 					// It's hard to determine the exact change set of this,
 					// so be very coarse grained.
 					changes = append(changes, identity.GenghisKhan)
